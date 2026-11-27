@@ -40,14 +40,14 @@ Standalone, manually-run scripts that are **not** part of the `targets`
 pipeline -- each produces a static input file that the pipeline then reads
 as-is:
 
-- `categorize_activities.qmd` -- one-off LLM-based classification of
-  free-text activity descriptions, produces `data/activity_categories.csv`.
-  Its cache/output live in sibling `categorize_activities_cache/` and
-  `categorize_activities_files/` directories (gitignored, standard Quarto
-  convention); `categorize_activities_support/` holds its progress log and
-  its own README. Known stale reference: line ~333 points at
-  `data/open-play-v1.0.0`, an older data version than the rest of the
-  project now uses (`v1.2.5`) -- not fixed here, flagging for a follow-up.
+- `categorize_activities.qmd` -- LLM-based classification of free-text
+  activity descriptions, produces `data/activity_categories.csv`. Rendered
+  as a page of the website (category definitions, prompt, browsable
+  results). The Ollama step only runs with `RUN_LLM=true`; otherwise the
+  page reads the committed CSV. `preprocessing_report` lists the CSV in its
+  `extra_files`, so a new CSV invalidates the pipeline -- but see
+  `WORKFLOW.md`: the freezes must also be cleared for it to re-execute.
+  `categorize_activities_support/` holds its progress log and README.
 - `determine_m_imputations.qmd` -- one-off helper for selecting the number
   of imputations (M) via von Hippel's (2020) protocol. **Stale**: still
   documents the old `index.qmd` workflow ("run the mice chunk in
