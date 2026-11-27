@@ -19,7 +19,7 @@ Key elements of the repo are:
 - `R/targets/`, the functions the pipeline stages share
 - `R/helpers.R`, presentation constants and reporting helpers for the
   manuscript
-- `R/utils/categorize_activities.qmd`, LLM classification of displaced activities into core life domains; shows the category definitions, prompt, and every coded response (also on the website). Results are precomputed in `data/activity_categories.csv`; see Reproducing
+- `R/utils/categorize_activities.qmd`, LLM classification of displaced activities into core life domains; shows the coding scheme (the exact prompt), the manual verification, and every coded response (also on the website). Results are precomputed in `data/activity_categories.csv`; see Reproducing
 - `R/utils/determine_m_imputations.qmd`, script for determining the number of imputations needed based on fraction of missing information
 - `data/models/`, cached sensitivity-analysis model fits (not tracked; refitted when absent)
 - `references.bib`, bibliography for the manuscript
