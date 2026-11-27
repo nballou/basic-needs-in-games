@@ -42,12 +42,11 @@ To reproduce the manuscript:
 1. Ensure you have R and Quarto installed
 2. Clone this repository
 3. Install package dependencies: `renv::restore()` in R
-4. Delete the committed `_freeze/` directory, so that every document is executed rather than replayed from stored results
-5. Run `targets::tar_make()` from the project root
+4. Run `targets::tar_make()` from the project root
 
 The first run will download the ~194MB dataset from Zenodo, which may take a few minutes. A full run refits all models, including the sensitivity analyses (several hours).
 
-Running `quarto render` without deleting `_freeze/` rebuilds the website from the committed results, without recomputing anything.
+Running `quarto render` instead rebuilds the website from the committed `_freeze/` results, without recomputing anything.
 
 **Note:** The LLM classification of displaced activities is not re-run by default; the pipeline reads the precomputed `data/activity_categories.csv`. To re-run it (requires [Ollama](https://ollama.com) with `qwen3:4b-instruct`), run `RUN_LLM=true quarto render R/utils/categorize_activities.qmd`.
 

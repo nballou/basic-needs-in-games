@@ -3,36 +3,36 @@ library(tarchetypes)
 
 source("R/targets/export.R")
 
-# Generate one individually-tar_read()-able target per name in `names`, each
-# depending on `report_name` (the tar_quarto() target for the document that
-# produced them) and reading its saved data/exports/<name>.rds. Used for each
-# pipeline stage's exported objects.
+# Generate one individually-tar_read()-able target per name in `names`, reading
+# the data/exports/<name>.rds written by `report_name` (the tar_quarto() target
+# for the document that produced them). Each export is tracked as a file
+# target, so a changed .rds invalidates downstream even when the report's own
+# rendered output is byte-identical.
 export_targets <- function(names, report_name) {
   values <- tibble::tibble(
     target_name = rlang::syms(names),
+    file_target = rlang::syms(paste0(names, "_file")),
     file_name = names,
     report_sym = rep(list(rlang::sym(report_name)), length(names))
   )
   tar_eval(
-    tar_target(target_name, {
-      report_sym
-      readRDS(file.path("data/exports", paste0(file_name, ".rds")))
-    }),
+    list(
+      tar_target(
+        file_target,
+        {
+          report_sym
+          file.path("data/exports", paste0(file_name, ".rds"))
+        },
+        format = "file"
+      ),
+      tar_target(target_name, readRDS(file_target))
+    ),
     values = values
   )
 }
 
-# --use-freezer: tar_quarto() renders one document at a time, and Quarto
-# *always* re-executes an incremental single-file render -- `freeze: auto`
-# only applies to whole-project renders. So without this flag, anything that
-# invalidates a report target (a styles.css / _quarto.yml / _extensions edit,
-# a deleted _site/*.html, an extra_files change) forces a full re-execution,
-# e.g. imputation.qmd's ~20-min MICE. `--use-freezer` makes the single-file
-# render restore computations from the committed _freeze/ instead, guarded by
-# a source-hash check (a genuine .qmd edit still re-executes). Requires that
-# _freeze/<doc>/ is committed and in sync with <doc>.qmd -- see WORKFLOW.md.
-QUARTO_ARGS <- "--use-freezer"
-
+# No --use-freezer: an outdated report always re-executes, so targets alone
+# decides what is stale. _freeze/ only serves the CI website build.
 list(
   # Data loading, telemetry processing, survey enrichment
   #
@@ -49,8 +49,7 @@ list(
       "R/targets/telemetry.R",
       "R/targets/export.R",
       "data/activity_categories.csv" # read_csv() input, not auto-detected
-    ),
-    quarto_args = QUARTO_ARGS
+    )
   ),
   export_targets(preprocessing_export_names, "preprocessing_report"),
 
@@ -58,8 +57,7 @@ list(
   tar_quarto(
     imputation_report,
     path = "imputation.qmd",
-    extra_files = c("R/targets/imputation.R", "R/targets/derive.R", "R/targets/export.R"),
-    quarto_args = QUARTO_ARGS
+    extra_files = c("R/targets/imputation.R", "R/targets/derive.R", "R/targets/export.R")
   ),
   export_targets(imputation_export_names, "imputation_report"),
 
@@ -67,8 +65,7 @@ list(
   tar_quarto(
     modelling_report,
     path = "modelling.qmd",
-    extra_files = c("R/targets/models_main.R", "R/targets/export.R"),
-    quarto_args = QUARTO_ARGS
+    extra_files = c("R/targets/models_main.R", "R/targets/export.R")
   ),
   export_targets(modelling_export_names, "modelling_report"),
 
@@ -79,8 +76,7 @@ list(
   tar_quarto(
     sensitivity_report,
     path = "sensitivity.qmd",
-    extra_files = "R/targets/export.R",
-    quarto_args = QUARTO_ARGS
+    extra_files = "R/targets/export.R"
   ),
   export_targets(sensitivity_export_names, "sensitivity_report"),
 
@@ -89,8 +85,7 @@ list(
   tar_quarto(
     studyb_report,
     path = "studyb.qmd",
-    extra_files = "R/targets/export.R",
-    quarto_args = QUARTO_ARGS
+    extra_files = "R/targets/export.R"
   ),
   export_targets(studyb_export_names, "studyb_report"),
 
@@ -102,7 +97,6 @@ list(
   tar_quarto(
     manuscript_report,
     path = "index.qmd",
-    extra_files = c("R/helpers.R", "R/targets/imputation.R"),
-    quarto_args = QUARTO_ARGS
+    extra_files = c("R/helpers.R", "R/targets/imputation.R")
   )
 )

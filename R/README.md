@@ -45,8 +45,7 @@ as-is:
   as a page of the website (category definitions, prompt, browsable
   results). The Ollama step only runs with `RUN_LLM=true`; otherwise the
   page reads the committed CSV. `preprocessing_report` lists the CSV in its
-  `extra_files`, so a new CSV invalidates the pipeline -- but see
-  `WORKFLOW.md`: the freezes must also be cleared for it to re-execute.
+  `extra_files`, so a new CSV invalidates and re-runs the pipeline.
   `categorize_activities_support/` holds its progress log and README.
 - `determine_m_imputations.qmd` -- one-off helper for selecting the number
   of imputations (M) via von Hippel's (2020) protocol. **Stale**: still
