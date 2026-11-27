@@ -45,7 +45,11 @@ list(
   tar_quarto(
     preprocessing_report,
     path = "preprocessing.qmd",
-    extra_files = c("R/targets/telemetry.R", "R/targets/export.R"),
+    extra_files = c(
+      "R/targets/telemetry.R",
+      "R/targets/export.R",
+      "data/activity_categories.csv" # read_csv() input, not auto-detected
+    ),
     quarto_args = QUARTO_ARGS
   ),
   export_targets(preprocessing_export_names, "preprocessing_report"),
