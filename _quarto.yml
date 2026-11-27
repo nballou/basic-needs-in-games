@@ -9,6 +9,7 @@ project:
     - modelling.qmd
     - studyb.qmd
     - sensitivity.qmd
+    - R/utils/categorize_activities.qmd
   preview:
     watch-inputs: true
 
@@ -48,6 +49,8 @@ website:
             href: sensitivity.qmd
           - text: "Study B (PowerWash)"
             href: studyb.qmd
+      - text: "Displacement coding (LLM)"
+        href: R/utils/categorize_activities.qmd
   repo-url: https://github.com/nballou/basic-needs-in-games
   repo-actions: [source, issue]
   page-navigation: true

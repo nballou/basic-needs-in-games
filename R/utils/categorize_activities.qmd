@@ -11,9 +11,15 @@ knitr:
 
 This document classifies free-text activity descriptions into structured categories using a local LLM (Ollama).
 
+By default the classification step is skipped and all results below are read from the committed `data/activity_categories.csv`, so rendering requires no LLM. To re-run the classification (requires Ollama with the model below), render with:
+
+```bash
+RUN_LLM=true quarto render R/utils/categorize_activities.qmd
+```
+
 ## Monitoring Progress
 
-When rendering this document, Quarto buffers output. To see **real-time progress**, open a second terminal and run:
+When classifying, Quarto buffers output. To see **real-time progress**, open a second terminal and run:
 
 ```bash
 tail -f R/utils/categorize_activities_support/_log/classification_progress.log
@@ -21,18 +27,17 @@ tail -f R/utils/categorize_activities_support/_log/classification_progress.log
 
 This will show live updates as activities are classified.
 
-All classification artifacts are organized in `R/utils/categorize_activities_support/`:
-- `_cache/` - Quarto cache for expensive operations
-- `_files/` - Rendered output files
-- `_log/` - Real-time progress logs
+Progress logs are written to `R/utils/categorize_activities_support/_log/`.
 
 ```{r}
 #| label: libraries
 
 library(tidyverse)
+library(glue)
 library(httr2)
 library(jsonlite)
 library(here)
+library(reactable)
 
 ```
 
@@ -40,6 +45,10 @@ library(here)
 
 ```{r}
 #| label: config
+
+# Run the LLM classification only when explicitly requested (RUN_LLM=true);
+# otherwise results are read from the committed CSV
+RUN_LLM <- Sys.getenv("RUN_LLM") == "true"
 
 # ===== TESTING CONFIGURATION =====
 # Set to NULL to process all activities, or a number to test on a subset
@@ -76,6 +85,81 @@ SYSTEM <- paste(
   sep = "\n"
 )
 
+# Static definitions/rules/examples sent to the model on every call. Defined
+# once here (rather than inline in mk_prompt()) so the "Category Definitions"
+# section below can display the exact text used for classification --
+# documentation and prompt can't drift apart.
+PROMPT_DEFINITIONS <- paste0(
+  "Task: Classify each activity into EXACTLY ONE label from:\n",
+  "- work_school\n- social_engagement\n- sleep_eat_fitness\n- caretaking\n- other_digital_media\n- other_leisure\n- other\n\n",
+  "Definitions (BEST single fit):\n",
+  "* work_school: study, classes/homework, meetings/email, coding, research, writing, reports, housework, chores, cleaning.\n",
+  "* social_engagement: DIRECT interaction with people (in-person meetups/visits, phone/video calls, live two-way chat/DM). Includes watching/observing others IN PERSON (e.g., watching partner/friend play games).\n",
+  "* sleep_eat_fitness: ONLY sleep/nap/rest, meals/cooking/eating, exercise/fitness. NO screen media.\n",
+  "* caretaking: caring for or doing activities WITH children/dependents/pets (feeding, bathing, bedtime, diapers, vet, dog walk, playing with kids, reading to kids).\n",
+  "  – Plants/garden care is NOT caretaking.\n",
+  "* other_digital_media: passive/solo screen media. ALL watching screens (TV, movies, shows, YouTube, Netflix, streams). ALL scrolling/browsing. Gaming alone.\n",
+  "* other_leisure: non-digital leisure/creative/hobbies (painting, drawing, board games ALONE, crafts, knitting, gardening, reading books).\n",
+  "* other: errands/misc that don't fit above.\n\n",
+  "CRITICAL RULES:\n",
+  "1) ANY watching screens (TV, videos, streams, Netflix, YouTube) → other_digital_media (NOT sleep_eat_fitness)\n",
+  "2) Watching/observing others IN PERSON (e.g., watching partner play) → social_engagement (NOT other_digital_media)\n",
+  "3) Eating alone/cooking → sleep_eat_fitness\n",
+  "4) Eating with others (social context) → social_engagement\n",
+  "5) Social media scrolling/watching → other_digital_media (unless explicit back-and-forth chat)\n",
+  "6) Household chores/housework/cleaning → work_school (NOT other)\n",
+  "7) Activities WITH children (playing, reading to them, etc.) → caretaking\n",
+  "8) Multiple activities listed (\"X or Y\", \"X and Y\") → classify by FIRST activity mentioned\n",
+  "9) Rationale must describe the SPECIFIC activity, not generic category terms\n",
+  "10) Blank/meaningless → other\n\n",
+  "Return STRICT JSON: {\"labels\":[...],\"rationales\":[...]}, arrays same length as activities; rationale ≤ 12 words.\n\n",
+  "Examples:\n",
+  "• \"Napped\" → sleep_eat_fitness | \"resting/sleeping\"\n",
+  "• \"Watched TV\" → other_digital_media | \"watching television\"\n",
+  "• \"Watched a show\" → other_digital_media | \"watching show/series\"\n",
+  "• \"Watched Netflix\" → other_digital_media | \"streaming video\"\n",
+  "• \"Watched YouTube\" → other_digital_media | \"watching online videos\"\n",
+  "• \"Scrolled TikTok\" → other_digital_media | \"browsing video app\"\n",
+  "• \"Browsed Instagram\" → other_digital_media | \"scrolling social media\"\n",
+  "• \"Ate dinner\" → sleep_eat_fitness | \"eating meal\"\n",
+  "• \"Cooked lunch\" → sleep_eat_fitness | \"preparing meal\"\n",
+  "• \"Dinner with friends\" → social_engagement | \"eating with others\"\n",
+  "• \"Went to gym\" → sleep_eat_fitness | \"exercising\"\n",
+  "• \"Ran 5k\" → sleep_eat_fitness | \"running\"\n",
+  "• \"Video call with mom\" → social_engagement | \"video chatting\"\n",
+  "• \"Texted back and forth\" → social_engagement | \"messaging conversation\"\n",
+  "• \"Walked the dog\" → caretaking | \"caring for pet\"\n",
+  "• \"Fed the cat\" → caretaking | \"feeding pet\"\n",
+  "• \"Painted\" → other_leisure | \"painting\"\n",
+  "• \"Read a book\" → other_leisure | \"reading\"\n",
+  "• \"Gardening\" → other_leisure | \"gardening\"\n",
+  "• \"Did homework\" → work_school | \"completing schoolwork\"\n",
+  "• \"Worked on essay\" → work_school | \"academic writing\"\n",
+  "• \"Did laundry\" → work_school | \"household chores\"\n",
+  "• \"Cleaned room\" → work_school | \"cleaning\"\n",
+  "• \"House work\" → work_school | \"housework\"\n",
+  "• \"Chores\" → work_school | \"household tasks\"\n",
+  "• \"Played board games with kids\" → caretaking | \"playing with children\"\n",
+  "• \"Read to my daughter\" → caretaking | \"reading to child\"\n",
+  "• \"Watched my partner play\" → social_engagement | \"observing partner's activity\"\n",
+  "• \"Working or sleeping\" → work_school | \"working (first activity)\"\n",
+  "• \"Sleep or work\" → sleep_eat_fitness | \"sleeping (first activity)\""
+)
+
+```
+
+## Category Definitions
+
+The exact definitions, rules, and examples sent to the model on every
+classification call -- also the reference to use for manual/human coding
+(e.g. the verification sample), since it must apply the same scheme.
+
+```{r}
+#| label: show-definitions
+#| echo: false
+#| comment: ""
+
+cat(PROMPT_DEFINITIONS)
 ```
 
 ## Helper Functions
@@ -86,61 +170,8 @@ SYSTEM <- paste(
 # ----- Prompt builder -----
 mk_prompt <- function(items) {
   paste0(
-    "Task: Classify each activity into EXACTLY ONE label from:\n",
-    "- work_school\n- social_engagement\n- sleep_eat_fitness\n- caretaking\n- other_digital_media\n- other_leisure\n- other\n\n",
-    "Definitions (BEST single fit):\n",
-    "* work_school: study, classes/homework, meetings/email, coding, research, writing, reports, housework, chores, cleaning.\n",
-    "* social_engagement: DIRECT interaction with people (in-person meetups/visits, phone/video calls, live two-way chat/DM). Includes watching/observing others IN PERSON (e.g., watching partner/friend play games).\n",
-    "* sleep_eat_fitness: ONLY sleep/nap/rest, meals/cooking/eating, exercise/fitness. NO screen media.\n",
-    "* caretaking: caring for or doing activities WITH children/dependents/pets (feeding, bathing, bedtime, diapers, vet, dog walk, playing with kids, reading to kids).\n",
-    "  – Plants/garden care is NOT caretaking.\n",
-    "* other_digital_media: passive/solo screen media. ALL watching screens (TV, movies, shows, YouTube, Netflix, streams). ALL scrolling/browsing. Gaming alone.\n",
-    "* other_leisure: non-digital leisure/creative/hobbies (painting, drawing, board games ALONE, crafts, knitting, gardening, reading books).\n",
-    "* other: errands/misc that don't fit above.\n\n",
-    "CRITICAL RULES:\n",
-    "1) ANY watching screens (TV, videos, streams, Netflix, YouTube) → other_digital_media (NOT sleep_eat_fitness)\n",
-    "2) Watching/observing others IN PERSON (e.g., watching partner play) → social_engagement (NOT other_digital_media)\n",
-    "3) Eating alone/cooking → sleep_eat_fitness\n",
-    "4) Eating with others (social context) → social_engagement\n",
-    "5) Social media scrolling/watching → other_digital_media (unless explicit back-and-forth chat)\n",
-    "6) Household chores/housework/cleaning → work_school (NOT other)\n",
-    "7) Activities WITH children (playing, reading to them, etc.) → caretaking\n",
-    "8) Multiple activities listed (\"X or Y\", \"X and Y\") → classify by FIRST activity mentioned\n",
-    "9) Rationale must describe the SPECIFIC activity, not generic category terms\n",
-    "10) Blank/meaningless → other\n\n",
-    "Return STRICT JSON: {\"labels\":[...],\"rationales\":[...]}, arrays same length as activities; rationale ≤ 12 words.\n\n",
-    "Examples:\n",
-    "• \"Napped\" → sleep_eat_fitness | \"resting/sleeping\"\n",
-    "• \"Watched TV\" → other_digital_media | \"watching television\"\n",
-    "• \"Watched a show\" → other_digital_media | \"watching show/series\"\n",
-    "• \"Watched Netflix\" → other_digital_media | \"streaming video\"\n",
-    "• \"Watched YouTube\" → other_digital_media | \"watching online videos\"\n",
-    "• \"Scrolled TikTok\" → other_digital_media | \"browsing video app\"\n",
-    "• \"Browsed Instagram\" → other_digital_media | \"scrolling social media\"\n",
-    "• \"Ate dinner\" → sleep_eat_fitness | \"eating meal\"\n",
-    "• \"Cooked lunch\" → sleep_eat_fitness | \"preparing meal\"\n",
-    "• \"Dinner with friends\" → social_engagement | \"eating with others\"\n",
-    "• \"Went to gym\" → sleep_eat_fitness | \"exercising\"\n",
-    "• \"Ran 5k\" → sleep_eat_fitness | \"running\"\n",
-    "• \"Video call with mom\" → social_engagement | \"video chatting\"\n",
-    "• \"Texted back and forth\" → social_engagement | \"messaging conversation\"\n",
-    "• \"Walked the dog\" → caretaking | \"caring for pet\"\n",
-    "• \"Fed the cat\" → caretaking | \"feeding pet\"\n",
-    "• \"Painted\" → other_leisure | \"painting\"\n",
-    "• \"Read a book\" → other_leisure | \"reading\"\n",
-    "• \"Gardening\" → other_leisure | \"gardening\"\n",
-    "• \"Did homework\" → work_school | \"completing schoolwork\"\n",
-    "• \"Worked on essay\" → work_school | \"academic writing\"\n",
-    "• \"Did laundry\" → work_school | \"household chores\"\n",
-    "• \"Cleaned room\" → work_school | \"cleaning\"\n",
-    "• \"House work\" → work_school | \"housework\"\n",
-    "• \"Chores\" → work_school | \"household tasks\"\n",
-    "• \"Played board games with kids\" → caretaking | \"playing with children\"\n",
-    "• \"Read to my daughter\" → caretaking | \"reading to child\"\n",
-    "• \"Watched my partner play\" → social_engagement | \"observing partner's activity\"\n",
-    "• \"Working or sleeping\" → work_school | \"working (first activity)\"\n",
-    "• \"Sleep or work\" → sleep_eat_fitness | \"sleeping (first activity)\"\n\n",
-    "Activities:\n",
+    PROMPT_DEFINITIONS,
+    "\n\nActivities:\n",
     paste0(seq_along(items), '. ', items, collapse = '\n'),
     "\n\nJSON:"
   )
@@ -330,7 +361,7 @@ ollama_batch <- function(texts, verbose = TRUE, log_file = NULL) {
 #| label: load-data
 
 # Set path to data directory
-data_dir <- here::here("data/open-play-v1.0.0")
+data_dir <- here::here("data/open-play-v1.2.5")
 daily <- read_csv(
   file.path(data_dir, "data/clean/survey_daily.csv.gz"),
   show_col_types = FALSE
@@ -366,15 +397,14 @@ flush.console()
 
 ## Classify Activities
 
-This is the expensive operation. Set `cache: true` to avoid re-running if data hasn't changed.
+This is the expensive operation, and only runs when `RUN_LLM=true`.
 
 **To test on a subset:** Set `TEST_SAMPLE_SIZE = 100` in the config chunk above.
 **For production:** Set `TEST_SAMPLE_SIZE = NULL` to process all activities.
 
 ```{r}
 #| label: classify-activities
-#| cache: true
-#| cache.comments: false
+#| eval: !expr RUN_LLM
 
 # Initialize log file
 if (file.exists(LOG_FILE)) {
@@ -412,6 +442,7 @@ flush.console()
 
 ```{r}
 #| label: save-results
+#| eval: !expr RUN_LLM
 
 # Create final output with minimal columns for joining
 activity_categories <- activities_to_classify |>
@@ -460,6 +491,17 @@ flush.console()
 
 ```
 
+```{r}
+#| label: load-results
+#| eval: !expr (!RUN_LLM)
+
+# Classification not run: use the committed production results
+activity_categories <- read_csv(
+  here::here("data/activity_categories.csv"),
+  show_col_types = FALSE
+)
+```
+
 ## Summary Statistics
 
 ```{r}
@@ -485,6 +527,37 @@ activity_categories |>
   select(activity_label, activity_rationale) |>
   knitr::kable()
 
+```
+
+## Browse All Classifications
+
+Every classified response, searchable and filterable by category. Use this to
+inspect how a specific activity description was coded and why.
+
+```{r}
+#| label: browse-table
+
+activity_categories |>
+  filter(!is.na(activity_label)) |>
+  select(
+    Participant = pid,
+    Wave = wave,
+    Activity = activity_txt,
+    Category = activity_label,
+    Rationale = activity_rationale,
+    `Core domain` = displaced_core_domain
+  ) |>
+  reactable(
+    searchable = TRUE,
+    filterable = TRUE,
+    defaultPageSize = 20,
+    showPageSizeOptions = TRUE,
+    pageSizeOptions = c(10, 20, 50, 100),
+    columns = list(
+      Activity = colDef(minWidth = 200),
+      Rationale = colDef(minWidth = 160)
+    )
+  )
 ```
 
 ## NA Diagnostics
