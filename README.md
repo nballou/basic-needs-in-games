@@ -13,16 +13,15 @@ The best starting point for understanding this analysis is to view the rendered 
 Key elements of the repo are:
 
 - `_targets.R`, the analysis pipeline: `preprocessing.qmd` → `imputation.qmd`
-  → `modelling.qmd` (Study A), `studyb.qmd` (Study B), all feeding
-  `index.qmd` (the manuscript / site home page) and `supplement.qmd`
-  (appendix + sensitivity analyses). Run `targets::tar_make()` to build
-  everything in order.
+  → `modelling.qmd` and `sensitivity.qmd` (Study A), `studyb.qmd` (Study B),
+  all feeding `index.qmd` (the manuscript and appendix, and the site home
+  page). Run `targets::tar_make()` to build everything in order.
 - `R/targets/`, the functions the pipeline stages share
 - `R/helpers.R`, presentation constants and reporting helpers for the
-  manuscript and supplement
-- `R/utils/categorize_activities.qmd`, script for classifying displaced activities into core life domains
+  manuscript
+- `R/utils/categorize_activities.qmd`, LLM classification of displaced activities into core life domains; shows the coding scheme (the exact prompt), the manual verification, and every coded response (also on the website). Results are precomputed in `data/activity_categories.csv`; see Reproducing
 - `R/utils/determine_m_imputations.qmd`, script for determining the number of imputations needed based on fraction of missing information
-- `data/models/`, cached sensitivity-analysis model fits to speed up rendering
+- `data/models/`, cached sensitivity-analysis model fits (not tracked; refitted when absent)
 - `references.bib`, bibliography for the manuscript
 - `renv.lock`, package versions used in the analysis
 
@@ -43,11 +42,13 @@ To reproduce the manuscript:
 1. Ensure you have R and Quarto installed
 2. Clone this repository
 3. Install package dependencies: `renv::restore()` in R
-4. Run `quarto render` from the project root
+4. Run `targets::tar_make()` from the project root
 
-The first render will download the ~194MB dataset from Zenodo, which may take a few minutes. Subsequent renders will use the cached data.
+The first run will download the ~194MB dataset from Zenodo, which may take a few minutes. A full run refits all models, including the sensitivity analyses (several hours).
 
-**Note:** Model fits are cached in `data/models/` to speed up rendering. To refit all models from scratch, delete this directory before rendering.
+Running `quarto render` instead rebuilds the website from the committed `_freeze/` results, without recomputing anything.
+
+**Note:** The LLM classification of displaced activities is not re-run by default; the pipeline reads the precomputed `data/activity_categories.csv`. To re-run it (requires [Ollama](https://ollama.com) with `qwen3:4b-instruct`), run `RUN_LLM=true quarto render R/utils/categorize_activities.qmd`.
 
 ## Contributing
 
@@ -57,31 +58,25 @@ Contributors should then:
 
 - create a new branch for their work
 - make any desired changes (for readability, we recommend making frequent small commits focused on changing an individual feature, but these can be pushed less frequently)
-- run `quarto render` locally to ensure their changes do not break the build
+- run `targets::tar_make()` locally to ensure their changes do not break the build
 - submit a pull request when they are ready to merge their changes back into `main`
 
-Rendering locally will update the `_freeze` folder, which in turn will update the GitHub Pages site when the PR is merged; make sure PRs commit changes to `_freeze` or they will fail the build check.
+`tar_make()` updates the `_freeze` folder, which in turn updates the GitHub Pages site when the PR is merged; make sure PRs commit changes to `_freeze` alongside the source changes that caused them, or they will fail the build check.
 
 ## R Code
 
-In `R/`, we have helper functions and supplementary analyses:
-
-- `plot_marginal_effects.R`: Custom plotting function for model predictions with individual trajectories
-- `categorize_activities.qmd`: Uses LLM to classify free-text displaced activities into life domains
-- `determine_m_imputations.qmd`: Calculates required number of imputations based on FMI
-- `diagnose_imputation.R`: Diagnostic functions for checking imputation quality
-- `test_analysis.R`: Unit tests for key analysis functions
+See [`R/README.md`](R/README.md) for a description of the pipeline functions, helpers, and standalone scripts in `R/`.
 
 ## Project Structure
 
 The analysis pipeline consists of:
 
-1. **Data loading** (`index.qmd` lines 131-195): Downloads and reads data from Zenodo
-2. **Data preparation** (`index.qmd` lines 196-314): Processes telemetry and survey data, calculates play windows
-3. **Multiple imputation** (`index.qmd` lines 487-801): Handles missing data using MICE
-4. **Main analyses** (`index.qmd` lines 1264-1966): Tests hypotheses H1-H3
-5. **Sensitivity analyses** (`index.qmd` lines 2044-3275): Eight sensitivity analyses testing robustness
-6. **Diagnostics** (`index.qmd` lines 3277-end): Imputation diagnostics and convergence checks
+1. **Data loading and preparation** (`preprocessing.qmd`): Downloads the Open Play data from Zenodo, processes telemetry and survey data, calculates play windows
+2. **Multiple imputation** (`imputation.qmd`): Handles missing data using MICE
+3. **Main analyses** (`modelling.qmd`): Tests hypotheses H1-H3, with convergence and residual diagnostics
+4. **Sensitivity analyses** (`sensitivity.qmd`): Sensitivity analyses S1-S9
+5. **Study B** (`studyb.qmd`): PowerWash Simulator analyses
+6. **Manuscript** (`index.qmd`): Loads all results and renders the manuscript and appendix
 
 ## License
 

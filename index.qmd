@@ -196,7 +196,7 @@ pws_n_sessions_fmt <- scales::comma(pws_n_sessions)
 
 # Introduction
 
-Upwards of half of adults and nearly all children in the UK and US regularly play video games [@EntertainmentSoftwareAssociation20242024; @Ofcom2023Online], affect the health of at least some users in important ways, both for better and for worse [@GranicEtAl2014benefits; @BallouEtAl2025How]. Media's effects on health are of interest to users, industry professionals, policymakers, clinicians, and families, but research has had limited success supporting these groups. Among other difficulties, progress has been stymied by three challenges: (1) tracking gaming behavior in sufficient detail, (2) measuring mental health with sufficient temporal resolution, and (3) aligning theory with growing evidence that effects relate primarily to the quality, rather than quantity, of play [@BallouDeterding2024Basic; @Buchi2024Digital; @Orben2022Digital].
+Upwards of half of adults and nearly all children in the UK and US regularly play video games [@EntertainmentSoftwareAssociation20242024; @Ofcom2023Online]. This gaming affects the health of at least some users in important ways, both for better and for worse [@GranicEtAl2014benefits; @BallouEtAl2025How]. Media's effects on health are of interest to users, industry professionals, policymakers, clinicians, and families, but research has had limited success supporting these groups. Among other difficulties, progress has been stymied by three challenges: (1) tracking gaming behavior in sufficient detail, (2) measuring mental health with sufficient temporal resolution, and (3) aligning theory with growing evidence that effects relate primarily to the quality, rather than quantity, of play [@BallouDeterding2024Basic; @Buchi2024Digital; @Orben2022Digital].
 
 Digital trace data (automatically logged histories of user behavior) helps address these challenges. Compared to self-report, trace data provides greater detail about what, when and how much people play while alleviating concerns about recall biases [@ErnalaEtAl2020How; @KahnEtAl2014why; @ParryEtAl2021systematic]. However, three key limitations remain. First, while gaming companies collect player data at scale [@El-NasrEtAl2021Game], these data are rarely accessible to independent researchers. Where access has been negotiated or engineered via open source methods, it typically covers just one game or platform. While single-game studies can offer high depth and detail, they are potentially a small part of a person's gaming diet---engaged UK and US players use an average of 2.8 platforms [@BallouEtAl2025Perceived]. 
 
@@ -216,11 +216,11 @@ The introduction and method of this Stage 2 report differ substantially in wordi
 
 Self-determination theory [@RyanDeci2017Selfdetermination] proposes three innate and universal psychological needs: the need for autonomy (to feel in control over one’s life and volitional in one’s actions), competence (to act effectively and exert mastery in the world), and relatedness (to feel that one is valued by others and values them in return). These basic psychological needs are theorized to be direct antecedents of intrinsic and autonomous motivation, as well as vital nutriments required for a person to live a fully functional life [@Ryan2023Oxford]. Across the environments we inhabit and activities we perform, these needs can be either satisfied or frustrated [@VansteenkisteEtAl2020basic]. 
 
-There has been substantial research into how games and other entertainment media can support basic psychological needs [@PrzybylskiEtAl2010motivational; @TyackMekler2020Selfdetermination]. Games are adept at satisfying all three basic needs; games that better satisfy needs are more engaging; and having one’s needs satisfied during gaming is associated with better mental health outcomes during and after play [@ReerQuandt2020Digital; @TyackMekler2020Selfdetermination; @VellaJohnson2012Flourishing]. A large body of work supports that basic need satisfaction supports intrinsic motivation, and intrinsic motivation translates to higher self-reported behavioral engagement [@RyanEtAl2022We]. 
+There has been substantial research into how games and other entertainment media can support basic psychological needs [@PrzybylskiEtAl2010motivational; @TyackMekler2020Selfdetermination; @TyackMekler2024SelfDetermination]. Games are adept at satisfying all three basic needs; games that better satisfy needs are more engaging; and having one’s needs satisfied during gaming is associated with better mental health outcomes during and after play [@ReerQuandt2020Digital; @TyackMekler2020Selfdetermination; @VellaJohnson2012Flourishing]. A large body of work supports that basic need satisfaction supports intrinsic motivation, and intrinsic motivation translates to higher self-reported behavioral engagement [@RyanEtAl2022We]. 
 
 ## The Basic Needs in Games (BANG) Model
 
-The Basic Needs in Games (BANG) model of video game play and mental health [@BallouDeterding2024Basic] builds upon the core SDT principle that any action’s impact on mental health is mediated by the extent to which it satisfies or frustrates basic psychological needs. By differentiating between playtime and quality of play, BANG seeks to explain seemingly conflicting earlier findings that playtime itself is largely unrelated to wellbeing, but that some players do experience meaningful benefits or harms from their video game play. 
+The Basic Needs in Games (BANG) model of video game play and mental health [@BallouDeterding2024Basic] builds upon the core SDT principle that any action’s impact on mental health is mediated by the extent to which it satisfies or frustrates basic psychological needs. By differentiating between playtime and quality of play, BANG seeks to explain seemingly conflicting earlier findings that playtime itself is largely unrelated to wellbeing [@BallouEtAl2024Registered; @VuorreEtAl2022Time], but that some players do experience meaningful benefits or harms from their video game play [@BallouEtAl2025How; @ReerQuandt2020Digital]. 
 
 To date, however, BANG remains largely untested. Hence, the goal of this study is to test several key BANG hypotheses. We label the hypotheses of the current study in numerical order (e.g., H1) but also provide the numbered label from the original paper for clarity of potential falsification.
 
@@ -234,9 +234,9 @@ A positive relationship between need satisfaction in games and overall need sati
 
 ### Expectations (H2a)
 
-Early articulations of SDT propose that goal or activity selection is (intrinsically) motivated by the 'awareness of potential satisfaction' of basic psychological needs or 'expectations about the satisfaction of those [salient] motives' [@DeciRyan1985Intrinsic, p. 231--239]. Need-related outcome expectations are closely related to intrinsic motivation [perhaps even forming part of the computational machinery underlying motivation @MurayamaJach2023critique], and the behavioral product of these expectations is therefore greater behavioral engagement. 
+Early articulations of SDT propose that goal or activity selection is (intrinsically) motivated by the 'awareness of potential satisfaction' of basic psychological needs or 'expectations about the satisfaction of those [salient] motives' [@DeciRyan1985Intrinsic, p. 231--239]. Need-related outcome expectations are closely related to intrinsic motivation [perhaps even forming part of the cognitive processes underlying motivation, @MurayamaJach2023critique], and the behavioral product of these expectations is therefore greater behavioral engagement. 
 
-BANG proposes that experiences of need satisfaction during a particular gaming session positively affect players' expectations for future need satisfaction with the current game, similar games, and gaming as a whole. This prediction is grounded in reports that expected need frustration is reported to modulate both initial and continued gaming exposure [@BallouDeterding2023Just], and in broader findings that outcome expectations are a strong predictor of continued media engagement [@ChangEtAl2014effects; @KocakAlanEtAl2022Replaying; @LaroseEtAl2001Understanding]. From BANG (Bang Hypothesis 8), we therefore derive the following hypothesis:
+BANG proposes that experiences of need satisfaction during a particular gaming session positively affect players' expectations for future need satisfaction with the current game, similar games, and gaming as a whole. This prediction is grounded in reports that expected need frustration is reported to modulate both initial and continued gaming exposure [@BallouDeterding2023Just], and in broader findings that outcome expectations are a strong predictor of continued media engagement [@ChangEtAl2014effects; @KocakAlanEtAl2022Replaying; @LaroseEtAl2001Understanding]. From BANG (BANG Hypothesis 8), we therefore derive the following hypothesis:
 
 *H2a. When individuals’ in-game need satisfaction is higher, they are more likely to play video games in the 24-hour period after survey completion.*
 
@@ -320,7 +320,7 @@ tibble(
 
 ### Design
 
-The data for this study comprise a subset of the data from Open Play version 1.2.5 [@BallouEtAl2025Open]. In the Open Play study, participants provided access to automated records of their gaming history on one or more platforms (Xbox, Steam, Nintendo Switch, iOS, Android) and completed an intake survey and up to 6 biweekly surveys; the United States subsample analyzed here also completed daily diary surveys for 30 days. Daily data was collected between Oct 2024 and Aug 2025. 
+The data for this study comprise a subset of the data from Open Play version 1.2.5 [@BallouEtAl2025Open], a broader study of US and UK players that combined automated records of gaming history on up to five platforms (Xbox, Steam, Nintendo Switch, iOS and Android) with several self-report components: a one-time intake survey and up to six biweekly surveys (i.e., one every two weeks), completed by all participants, and, for US participants only, 30 consecutive days of daily diary surveys. Because our hypotheses here concern day-to-day and session-level dynamics, Study A uses only this US daily-diary subsample and the digital trace data platforms that offer at least hourly resolution (i.e., Xbox, Steam, and Nintendo Switch). The UK sample, biweekly surveys, and mobile gaming data (iOS and Android) are not analyzed here, except for one biweekly-based measure used as a positive control (see Positive Controls below). Daily data was collected between Oct 2024 and Aug 2025. 
 
 Participants were recruited in collaboration with two panel providers, Prolific and PureProfile. Participants were eligible for the broader Open Play study if they were aged 18 or older, resided in the United States or United Kingdom, self-reported playing video games for at least 1 hour per week with ≥50% of that gaming taking place on eligible platforms (Nintendo, Xbox, and Steam), and successfully linked at least one gaming account on Xbox, Steam, and/or Nintendo Switch with validated recent digital trace data. These inclusion criteria are slight alterations from those stated in the preregistration, to ensure sufficient sample size; see @tbl-deviations. For full details of the recruitment procedures and study methodology, see [@BallouEtAl2025Open].
 
@@ -632,9 +632,13 @@ The measures used in this paper are detailed below, with descriptive statistics 
 
 *Need satisfaction and frustration in daily life*. We measured need satisfaction and frustration in daily life ("global need satisfaction and frustration") during the previous 24 hours using the brief version of the Basic Psychological Need Satisfaction and Frustration Scale [@ChenEtAl2015Basic; @MartelaRyan2024Assessing]. This scale includes 6 items, with one item for need satisfaction and one item for need frustration for each of the three needs (e.g., "Today ... I was able to do things that I really want and value in life"). Participants rated each item on a Likert scale from 1 (Strongly disagree) to 7 (Strongly agree). We calculated mean scores for need satisfaction and need frustration by averaging the relevant items. Reliability of the composite 3-item need satisfaction index was assessed using McDonald’s omega total ($\omega_t$ = `r omega_global_ns` for need satisfaction; $\omega_t$ = `r omega_global_nf` for need frustration). As needs are conceptually distinct, we expect lower reliability for this composite index than for unidimensional scales.
 
-*Video game playtime*. We measured video game playtime using digital trace data collected from participants' gaming accounts on Xbox, Steam, and Nintendo Switch. During the 30-day study period, we recorded a total of `r hours_nintendo` hours of play on Nintendo Switch, `r hours_xbox` hours on Xbox, and `r hours_steam` hours on Steam. For each daily survey, we calculated total minutes played in the 24-hour period following survey completion. We also created a binary variable indicating whether any play occurred during this period. On average, `r prop_subsequent_play`% of surveys were followed by any play in the subsequent 24 hours, with a mean of `r minutes_subsequent_play` minutes (SD = `r sd_minutes_subsequent_play`).
+*Video game playtime*. We measured video game playtime using digital trace data collected from participants' gaming accounts on Xbox, Steam, and Nintendo Switch. The trace data methods used here mean that recorded video game playtime may not represent all playtime, as some may have occurred on uncaptured platforms (e.g., Playstation or PC games played outside the Steam client); these issues are discussed in depth in @BallouEtAl2025Open. 
 
-*Displacement*: We measured displacement of core life domains via an open text field asking participants about the hypothetical alternative activity: "Think back to your most recent gaming session. If you hadn't played a game, what would you most likely have done instead?" Using Qwen3-4b-instruct [@qwen3technicalreport], we coded participant responses based on whether they mentioned any of the following activities: work/school responsibilities, social engagements, sleep/eating/fitness, or caretaking---so-called "core life domains". We refined the LLM prompt through 5 iterations of manual verification of 100 random coded responses. We created a boolean variable indicating whether any core life domain was hypothetically displaced. Full materials are available on Zenodo ({{< meta data-url >}}), including the LLM prompt used for classification, raw participant responses, coded outputs, manual verification results, and reproducible code.
+During the 30-day study period, we recorded a total of `r hours_nintendo` hours of play on Nintendo Switch, `r hours_xbox` hours on Xbox, and `r hours_steam` hours on Steam. For each daily survey, we calculated total minutes played in the 24-hour period following survey completion. We also created a binary variable indicating whether any play occurred during this period. On average, `r prop_subsequent_play`% of surveys were followed by any play in the subsequent 24 hours, with a mean of `r minutes_subsequent_play` minutes (SD = `r sd_minutes_subsequent_play`). 
+
+In the biweekly surveys, we further collected a subjective measure of playtime by asking people for their "Estimated playtime during the last [24 hours/7 days/14 days]". This measure is not used in the current study except as a positive control (see below), for further details please refer to the data overview paper [@BallouEtAl2025Open]. 
+
+*Displacement*: We measured displacement of core life domains via an open text field asking participants about the hypothetical alternative activity: "Think back to your most recent gaming session. If you hadn't played a game, what would you most likely have done instead?" Using Qwen3-4b-instruct [@qwen3technicalreport], we coded participant responses based on whether they mentioned any of the following activities: work/school responsibilities, social engagements, sleep/eating/fitness, or caretaking---so-called "core life domains" [@BallouDeterding2024Basic]. We refined the LLM prompt through 5 iterations of manual verification of 100 random coded responses; a final blind reliability check against independent hand-coding showed 96% agreement on core-domain displacement. We created a boolean variable indicating whether any core life domain was hypothetically displaced. Full materials are available on Zenodo ({{< meta data-url >}}), including the LLM prompt used for classification, raw participant responses, coded outputs, the reliability check described above, and reproducible code.
 
 ::: {.place arguments='top, scope: "parent", float: true'}
 
@@ -783,7 +787,8 @@ tibble(
     "Data collection",
     "Data collection",
     "Data collection",
-    "Data collection"
+    "Data collection",
+    "Analysis"
   ),
   Preregistered = c(
     "All participants sourced from PureProfile",
@@ -791,7 +796,8 @@ tibble(
     "Sample consists of participants aged 18--30",
     "To qualify, >=75% of a participant's total gaming must take place on platforms included in the study (Xbox, Steam, Nintendo Switch)",
     "Qualification contingent upon valid digital trace data within last 7 days",
-    "Daily surveys sent at 7pm local time"
+    "Daily surveys sent at 7pm local time",
+    "H2 estimated with random slopes for within-person game need satisfaction and global need frustration by participant"
   ),
   Actual = c(
     "Participants sourced from both PureProfile and Prolific",
@@ -799,15 +805,17 @@ tibble(
     "Sample consists of participants aged 18-40",
     "To qualify, >=50% of a participant's total gaming must take place on platforms included in the study (Xbox, Steam, Nintendo Switch)",
     "Qualification contingent upon valid digital trace data within last 14 days",
-    "Daily surveys sent at 2pm local time"
+    "Daily surveys sent at 2pm local time",
+    "H2 estimated with random intercepts only (no random slopes)"
   ),
   `Justification for Deviation` = c(
     "Exhausted PureProfile participant pool before reaching required sample size",
     "Exhausted participant pools of smaller demographic categories on both Prolific and PureProfile before reaching required sample size",
-    "(1) Unable to recruit enough participants in the US aged 18--30",
+    "Unable to recruit enough participants in the US aged 18--30",
     "Low rates of study qualification at 75% threshold, in large part due to substantial uncaptured Playstation play",
     "Feedback from participants indicating that play during a 7-day period was subject to too many fluctuations (e.g., a busy workweek)",
-    "Feedback from participants indicating that evening plans often interfered with survey completion and thus adversely affected response rate"
+    "Feedback from participants indicating that evening plans often interfered with survey completion and thus adversely affected response rate",
+    "Random-slope specifications did not converge for the binary outcome; a Bayesian re-fit with both random slopes (Sensitivity Analysis S2, @tbl-s2-specification-comparison) showed minimal change to fixed effects, so the simplification does not affect conclusions"
   )
 ) |>
   tt() |>
@@ -1287,7 +1295,7 @@ ggplot(h3_data, aes(x = x_numeric, y = global_ns)) +
     aes(fill = displacement_label),
     slab_alpha = 0.5,
     point_interval = mean_qi,
-    breaks = seq(1, 7, by = .4),
+    breaks = seq(1, 7, by = .5),
     interval_color = "black",
     point_color = "black",
     point_size = 3,
@@ -1299,7 +1307,7 @@ ggplot(h3_data, aes(x = x_numeric, y = global_ns)) +
     aes(fill = displacement_label),
     slab_alpha = 0.5,
     point_interval = mean_qi,
-    breaks = seq(1, 7, by = .4),
+    breaks = seq(1, 7, by = .5),
     interval_color = "black",
     point_color = "black",
     point_size = 3,
@@ -1337,7 +1345,7 @@ ggplot(h3_data, aes(x = x_numeric, y = global_ns)) +
 
 Participants reported what activity their gaming session displaced `r total_responses` times across the study. In `r n_core` cases (`r pct_core`%), gaming displaced a core life domain: sleep, eating, or fitness (*n* = `r n_sleep`), social engagements (*n* = `r n_social`), work or school (*n* = `r n_work`), or caretaking (*n* = `r n_caretaking`). Gaming most commonly displaced non-core activities such as other digital media use (*n* = `r n_digital_media`) and other leisure activities (*n* = `r n_other_leisure`).
 
-Results provide very weak support for H3 (`r h3_est`). When gaming displaced a core life domain rather than a non-core activity, participants reported global need satisfaction `r h3_coef` units lower on average. On a 7-point scale, this difference is extremely small, and the distributions of global need satisfaction when gaming displaced core vs. non-core domains are nearly identical (@fig-h3-predictions). The estimate was similarly small in the subsample and complete-case analyses (`r h3_sensitivity`).
+Results provide no support for H3 (`r h3_est`). When gaming displaced a core life domain rather than a non-core activity, participants reported global need satisfaction `r h3_coef` units lower on average. On a 7-point scale, this difference is extremely small, and the distributions of global need satisfaction when gaming displaced core vs. non-core domains are nearly identical (@fig-h3-predictions). The estimate was similarly small in the subsample and complete-case analyses (`r h3_sensitivity`).
 
 An exploratory analysis (Appendix Sensitivity Analysis 9) examined whether this relationship differed for specific displaced life domains. Results showed that need satisfaction was lower when gaming displaced work/school responsibilities and sleep/eating/fitness, but---contrary to expectations---tended to be higher when gaming displaced social engagements or caretaking. 
 
@@ -1420,7 +1428,7 @@ bind_rows(h1_combined, h2_combined, h3_combined) |>
 
 ## Study B Method
 
-To assess whether our findings generalize beyond the Open Play dataset, we conducted a secondary analysis of data from *PowerWash Simulator* (PWS) [@VuorreEtAl2023intensivea]. PWS is a first-person simulation game where players use pressure washers to clean various objects. The PWS dataset complements the Open Play data because it is highly granular: players were prompted during gameplay to rate their experiences of autonomy, competence, focus, wellbeing, immersion, and enjoyment on 0-100 scales, on average once every 10 minutes throughout a play session. We linked these ratings to play behavior extracted from game logs.
+To assess whether our findings generalize beyond the Open Play dataset, we conducted a secondary analysis of data from *PowerWash Simulator* (PWS) [@futurlab2022powerwash]. PWS is a first-person simulation game where players use pressure washers to clean various objects. The PWS dataset [@VuorreEtAl2023intensivea] complements the Open Play data because it is highly granular: players were prompted during gameplay to rate their experiences of autonomy, competence, focus, wellbeing, immersion, and enjoyment on 0-100 scales, on average once every 10 minutes throughout a play session. We linked these ratings to play behavior extracted from game logs.
 
 The original study procedures were granted ethical approval by Oxford University’s Central University Research Ethics Committee (SSH_OII_CIA_21_011).
 
@@ -1432,11 +1440,11 @@ The characteristics of the full sample of 11,080 players in the PWS dataset are 
 
 *Play sessions* were defined as continuous periods of activity separated by gaps in engagement of at least 30 minutes, yielding `r pws_n_sessions_fmt` sessions across `r pws_n_players_fmt` players. Based on the session timestamps, we calculated two behavioral outcomes: session length (minutes) and session gap (hours; defined as the end timestamp of the previous session and the start timestamp of the subsequent one). 
 
-*Need satisfaction* was measured via two in-game prompts on a visual analogue scale from 0 to 100: an autonomy item "Just now, I was doing the things I really wanted to in Powerwash Simulator” and a competence item "Just now, I felt competent playing PowerWash Simulator", each with endpoints "Not at all" and "As much as possible". We converted each observation to a 1--7 scale to match Study A's BANGS items. For each session, we took the mean of all autonomy and competence ratings to generate a single session-level need satisfaction indicator and decomposed it into within- and between-person components.
+*Need satisfaction* was measured via two in-game prompts on a visual analogue scale from 0 to 100: an autonomy item "Just now, I was doing the things I really wanted to in Powerwash Simulator” and a competence item "Just now, I felt competent playing PowerWash Simulator", each with endpoints "Not at all" and "As much as possible". We converted each observation to a 1--7 scale to match Study A's BANGS items. For each session, we took the mean of all autonomy and competence ratings to generate a single session-level need satisfaction indicator.
 
 ### Analysis Approach
 
-Analogously to Study A, we estimated the relationship between need satisfaction and outcomes (session length, session gap) using linear mixed effects models, with random intercepts and slopes for each participant. Outcomes were log-transformed due to heavily right-skewed distributions. Following our main analysis approach, we decomposed need satisfaction predictors into within- and between-person components and controlled for previous session length and session gap to isolate need satisfaction effects.
+Analogously to Study A, we estimated the relationship between need satisfaction and outcomes (session length, session gap) using linear mixed effects models, with random intercepts and slopes for each participant. Outcomes were log-transformed due to heavily right-skewed distributions. As in Study A, we separated need satisfaction into a within-person component (each session's score relative to the player's own mean across sessions) and a between-person component (the player's mean relative to the sample mean). Each model also controlled for the previous session's value of its outcome (session length or session gap), so that need satisfaction effects are estimated over and above a player's recent play.
 
 ```{r}
 #| label: studyb-reporting
@@ -1634,11 +1642,11 @@ Our findings are not the first to report weak links between basic needs and gami
 
 ## Implications for the BANG model
 
-Only one of BANG's predictions was supported (H1/B6: game needs are positively associated with global needs), consistent with prior literature [@AllenAnderson2018satisfaction; @BallouEtAl2024Basic] and the proposed hierarchical structure at the core of SDT [@Vallerand1997Hierarchical]. However, the behavioral predictions fared poorly. In-game positive experiences were unrelated to subsequent play (H2a), and self-reported displacement was negligibly related to wellbeing (H3). Global need frustration (H2b) was associated with a lower probability of subsequent play in the preregistered analysis, indicating no systematic compensatory gaming behavior. All in all, BANG Hypotheses 5, 8, and 9 were unsupported in our data.
+Only one of BANG's predictions was supported (H1/B6: game needs are positively associated with global needs), consistent with prior literature [@AllenAnderson2018satisfaction; @BallouEtAl2024Basic] and the proposed hierarchical structure at the core of SDT [@Vallerand1997Hierarchical]. However, the behavioral predictions fared poorly. In-game positive experiences were unrelated to subsequent play (H2a), and self-reported displacement was not related to wellbeing (H3). Global need frustration (H2b) was associated with a lower probability of subsequent play in the preregistered analysis, indicating no systematic compensatory gaming behavior. All in all, BANG Hypotheses 5, 8, and 9 were unsupported in our data.
 
 Null results for theoretical predictions can generally be attributed to (1) lack of statistical power, (2) validity issues (e.g., poor design, poor measures), (3) incorrect auxiliary hypotheses, or (4) theory failure [@Meehl1990Why]. We argue that our study is reasonably well-powered [see @BallouEtAl2025Psychological for simulated sensitivity analyses], and with the exception of H3 whose hypothetical displacement measure has obvious flaws (see Limitations), uses valid measures---in particular, because we observe real-world behavior. We endeavored to test the auxiliary hypothesis of correct timescale by comparing 6-hour, 12-hour, and 24-hour time periods, and by triangulating using the PowerWash Simulator dataset, wherein need-related experiences are captured within the session itself. However, none were able to find meaningful support for the behavioral predictions. 
 
-We therefore interpret our results as evidence against certain BANG predictions, necessitating model updating [@Meehl1990Why]. A wholesale revision of BANG is beyond the scope of the current paper, but our results suggest follow-up investigation should aim to determine whether the null results here reflect (i) temporal misalignment [for example, it may be that need satisfaction updates expectations on a timescale longer than 24 hours, @BallouDeterding2023Just]; (ii) boundary conditions (for example, if need--behavior links emerge only for specific players, games, or contexts with low constraint and weak habitual control); or (iii) competing processes (for example, if habits, reinforcement histories, and situational affordances dominate short-term behavior, leaving needs to shape preferences rather than actions). Critically, if behavioral effects remain absent under conditions designed to maximise their detectability, BANG’s behavioral claims should be revised or removed rather than further insulated.
+We therefore interpret our results as evidence against certain BANG predictions, necessitating model updating [@Meehl1990Why]. A wholesale revision of BANG [or SDT itself, where scholars have called for studies that directly speak back to the theory, @TyackMekler2024SelfDetermination] is beyond the scope of the current paper. That said, our results suggest follow-up investigation should aim to determine whether the null results here reflect (i) temporal misalignment [for example, it may be that need satisfaction updates expectations on a timescale longer than 24 hours, @BallouDeterding2023Just]; (ii) boundary conditions (for example, if need--behavior links emerge only for specific players, games, or contexts with low constraint and weak habitual control); or (iii) competing processes (for example, if habits, reinforcement histories, and situational affordances dominate short-term behavior, leaving needs to shape preferences rather than actions). Critically, if behavioral effects remain absent under conditions designed to maximise their detectability, BANG’s behavioral claims should be revised or removed rather than further insulated.
 
 ## Alternative behavioral frameworks
 
@@ -1662,7 +1670,7 @@ Theories that make behavioral claims must be tested against behavior, not agains
 
 Several limitations qualify the interpretation of the present findings. First, although our analyses focus on within-person associations, these estimates should not be interpreted as causal effects [@RohrerMurayama2021These]. Even with high-frequency longitudinal measurement, within-person variation does not isolate exogenous change: need satisfaction may covary with unmeasured situational factors (e.g., time availability, fatigue, social context) that independently shape gaming behavior.
 
-Second, our test of displacement (H3) relies on a hypothetical counterfactual measure: what participants report they would have done had they not played. This approach is coarse and vulnerable to recall bias and post hoc rationalisation. While the measure provides a useful first pass at identifying potentially displaced life domains, more rigorous tests of displacement will require objective time-use data or designs that directly observe trade-offs between activities.
+Second, our test of displacement (H3) relies on a hypothetical counterfactual measure: what participants report they would have done had they not played. This approach is coarse and vulnerable to recall bias and post hoc rationalisation. Relatedly, the LLM-based method of coding the ~12k displacement reports, while audited by our team, is not perfect, in part because the life domains are subject to category ambiguity (e.g., whether lying in bed resting should be included with sleeping). While the measure provides a useful first pass at identifying potentially displaced life domains, more rigorous tests of displacement will require objective time-use data or designs that directly observe trade-offs between activities.
 
 Third, the behavioral outcomes examined here reflect short-term engagement patterns. Null or weak associations at this timescale do not rule out need-related effects on longer-term outcomes, such as game choice, persistence over months, or disengagement trajectories. Our conclusions are therefore limited to short-term behavioral dynamics and should not be generalized to all forms of gaming involvement.
 
@@ -1690,7 +1698,7 @@ Data-sharing partners had no role in the design, analysis, or publication of res
 
 ## Generative AI Use
 
-We used Claude Code to implement and refactor some aspects of the analysis code, and Claude to edit and clarify (but not write initial drafts of) certain written content. We have verified all manuscript content to the best of our ability and take full responsibility for its accuracy. 
+We used Qwen3-4b-instruct as part of the preprocessing for Hypothesis 3, as specified in the method section. We used Claude Code (multiple versions) to implement and refactor some aspects of the analysis code, and Claude (multiple versions) to edit and clarify (but not write initial drafts of) certain written content. We have verified all manuscript content to the best of our ability and take full responsibility for its accuracy. 
 
 {{< pagebreak >}}
 
@@ -1744,11 +1752,11 @@ tibble(
     "",
     ""
   ),
-  `Analysis Plan†` = c(
-    "Multilevel within-between linear regression whereby within-person centered game-level need satisfaction (gameNS_cw) predicts deviation from a person's typical global need satisfaction (globalNS). glmmTMB(globalNS ~ gameNS_cw + gameNS_cb + (1 + gameNS_cw | pid) + ar1(day + 0 | pid))",
-    "Multilevel logistic regression with the binary presence or absence of playtime in the subsequent 24 hours from survey completion as the outcome (playedLater), predicted by within-person centered in-game need satisfaction (gameNS_cw; H2a) and global need frustration (globalNF_cw; H2b). glmmTMB(playedLater ~ gameNS_cw + gameNS_cb + globalNF_cw + globalNF_cb + (1 + gameNS_cw + globalNF_cw | pid) + ar1(day + 0 | pid), family = binomial(link = \"logit\"))",
+  `Analysis Plan†‡` = c(
+    "Multilevel within-between linear regression whereby within-person centered game-level need satisfaction (gameNS_cw) predicts deviation from a person's typical global need satisfaction (globalNS). glmmTMB(globalNS \\~ gameNS_cw + gameNS_cb + (1 + gameNS_cw | pid) + ar1(day + 0 | pid))",
+    "Multilevel logistic regression with the binary presence or absence of playtime in the subsequent 24 hours from survey completion as the outcome (playedLater), predicted by within-person centered in-game need satisfaction (gameNS_cw; H2a) and global need frustration (globalNF_cw; H2b). glmmTMB(playedLater \\~ gameNS_cw + gameNS_cb + globalNF_cw + globalNF_cb + (1 + gameNS_cw + globalNF_cw | pid) + ar1(day + 0 | pid), family = binomial(link = \"logit\"))",
     "",
-    "Multilevel linear regression predicting global need satisfaction (globalNS) from the presence or absence of the player's most recent gaming session having displaced a core life domain (displacedCoreDomain). glmmTMB(globalNS ~ displacedCoreDomain + (1 + displacedCoreDomain | pid) + ar1(day + 0 | pid))"
+    "Multilevel linear regression predicting global need satisfaction (globalNS) from the presence or absence of the player's most recent gaming session having displaced a core life domain (displacedCoreDomain). glmmTMB(globalNS \\~ displacedCoreDomain + (1 + displacedCoreDomain | pid) + ar1(day + 0 | pid))"
   ),
   `Rationale for deciding the sensitivity of the test for confirming or disconfirming the hypothesis` = c(
     "We did not conduct an a priori power analysis, as resource constraints dictated the maximum sample we could collect. The complexity of the data structure and lack of prior information about within-person playtime variance across days, effect size expectations, or meaningful smallest effect sizes of interests (SESOIs). Instead, we used simulated data to establish the approximate precision with which coefficients will eventually be estimated. In our assessment, these are sufficiently precise to be valuable and to differentiate statistical vs practical significance (see column right), but we leave further judgement to the reader.",
@@ -1781,7 +1789,10 @@ tibble(
   )
 ) |>
   tt(
-    notes = "†All multilevel models in Study A include random slopes and intercepts by participant (pid) for the predictor of interest, and an AR(1) autocorrelation structure for outcome measures. Between-person centered predictors (†\\_cb) are included for debiasing the within-person coefficient of interest, but are not used as part of the primary hypothesis test."
+    notes = list(
+      "†All models include random intercepts (pid) and AR(1) autocorrelation. H2 dropped random slopes (non-convergence; see @tbl-deviations). Between-person terms (†\\_cb) debias the within-person estimate only.",
+      "‡Variable names here follow the Stage 1 Registered Report; the analysis code labels playedLater as telemetry_played_any_24h and day as wave. Naming only---the operationalization is unchanged."
+    )
   ) |>
   style_tt(i = 1, j = 3, rowspan = 4, alignv = "m") |>
   style_tt(i = 1, j = 5, rowspan = 4, alignv = "m") |>

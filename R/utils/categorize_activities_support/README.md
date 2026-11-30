@@ -8,13 +8,16 @@ This directory contains the Quarto document for classifying activity description
 
 ## Generated Artifacts (gitignored)
 
-- **categorize_activities_cache/** - Quarto cache for expensive LLM operations (sibling to this directory, in `R/utils/`)
-- **categorize_activities_files/** - Rendered HTML output files (sibling to this directory, in `R/utils/`)
 - **_log/** - Real-time progress logs
 
-## Monitoring Progress
+## Running the Classification
 
-When rendering, monitor real-time progress with:
+The LLM step only runs when requested; otherwise the document reads the committed CSV:
+```bash
+RUN_LLM=true quarto render R/utils/categorize_activities.qmd
+```
+
+Monitor real-time progress with:
 ```bash
 tail -f R/utils/categorize_activities_support/_log/classification_progress.log
 ```
